@@ -1,6 +1,9 @@
 #include "ColloLog/LocalLogger.h"
 
 #include <charconv>
+#include <cstring>
+
+#include "x86Timer.h"
 
 thread_local char LocalLogger::mBuffer1[LocalLogger::BufferSize];
 
@@ -158,7 +161,7 @@ void LocalLogger::clear()
 void LocalLogger::addLog(const size_t& size, const char* msg, const LogLevel& lvl)
 {
     char* message = mAppendBuffer + mAppendIndex;
-    std::to_chars_result result = std::to_chars(message, message + TimeSize, __rdtsc());
+    std::to_chars_result result = std::to_chars(message, message + TimeSize, RDTSC());
     message = result.ptr;
 
     const char* level = levelToCString(lvl);
